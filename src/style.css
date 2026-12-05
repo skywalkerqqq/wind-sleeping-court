@@ -1,0 +1,329 @@
+:root {
+  --ink: #2f4c52;
+  --ink-soft: #5d7a77;
+  --paper: #f5f0e4;
+  --gold: #e8c68d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #1a2c2e;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+canvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+}
+
+#warmth {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 60% 58%, rgba(255, 217, 152, 0.3), rgba(255, 204, 136, 0.1) 42%, transparent 72%),
+    linear-gradient(180deg, rgba(255, 234, 196, 0.08), transparent 45%);
+  transition: opacity 2.6s ease;
+}
+#warmth.on {
+  opacity: 1;
+}
+
+#ui {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 1.4s ease;
+}
+
+#titleScreen {
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(245, 240, 228, 0.9) 0%, rgba(245, 240, 228, 0.6) 36%, rgba(238, 241, 231, 0.22) 68%, rgba(210, 222, 214, 0.04) 100%);
+}
+
+#titleScreen.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#ending {
+  background:
+    radial-gradient(ellipse 58% 64% at 50% 46%, rgba(251, 244, 226, 0.84) 0%, rgba(248, 238, 219, 0.56) 46%, rgba(242, 236, 222, 0.14) 78%, rgba(240, 238, 228, 0) 100%),
+    linear-gradient(180deg, rgba(248, 241, 226, 0.1), rgba(244, 238, 226, 0.03));
+}
+
+#ending.hidden {
+  opacity: 0;
+}
+
+.titleInner {
+  text-align: center;
+  max-width: 760px;
+  padding: 0 40px;
+  animation: rise 1.6s ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eyebrow {
+  margin: 0 0 22px;
+  font-size: 12px;
+  letter-spacing: 0.55em;
+  text-indent: 0.55em;
+  color: #6c8783;
+}
+
+h1 {
+  margin: 0 0 26px;
+  font-family: "KaiTi", "STKaiti", "Kaiti SC", "Songti SC", serif;
+  font-weight: 400;
+  font-size: clamp(54px, 7.4vw, 100px);
+  line-height: 1.1;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  color: #2c4a50;
+  text-shadow:
+    0 2px 0 rgba(255, 252, 240, 0.6),
+    0 16px 38px rgba(66, 96, 92, 0.2);
+}
+
+#ending h1 {
+  color: #5c4b3b;
+  text-shadow:
+    0 2px 0 rgba(255, 251, 238, 0.65),
+    0 16px 38px rgba(120, 96, 64, 0.2);
+}
+
+.lead {
+  margin: 0 auto 36px;
+  font-size: 15.5px;
+  line-height: 2.15;
+  letter-spacing: 0.08em;
+  color: #4a6762;
+  max-width: 540px;
+}
+
+#ending .lead {
+  color: #6d5c48;
+}
+
+button {
+  pointer-events: auto;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  padding: 13px 42px;
+  color: #33525a;
+  background: linear-gradient(180deg, rgba(251, 247, 237, 0.94), rgba(237, 230, 214, 0.94));
+  border: 1px solid rgba(72, 102, 98, 0.35);
+  border-radius: 2px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 10px 26px rgba(60, 84, 80, 0.14);
+  cursor: pointer;
+  transition:
+    transform 0.32s ease,
+    box-shadow 0.32s ease,
+    background 0.32s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, rgba(253, 249, 240, 0.98), rgba(242, 235, 219, 0.98));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 14px 32px rgba(60, 84, 80, 0.2);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+#replayBtn {
+  color: #5a4938;
+  border-color: rgba(122, 92, 60, 0.4);
+  background: linear-gradient(180deg, rgba(253, 244, 228, 0.96), rgba(243, 229, 204, 0.96));
+}
+
+.tinykeys {
+  margin: 34px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  color: #728a85;
+  opacity: 0.85;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transition: opacity 1.2s ease;
+}
+
+#hud.faded {
+  opacity: 0;
+}
+
+.brand {
+  position: absolute;
+  top: 32px;
+  left: 42px;
+  font-size: 13px;
+  letter-spacing: 0.4em;
+  color: #2f4f55;
+  opacity: 0.92;
+  text-shadow: 0 1px 0 rgba(250, 246, 234, 0.5);
+}
+
+.brand small {
+  display: block;
+  margin-top: 7px;
+  font-size: 8px;
+  letter-spacing: 0.26em;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.tokenbar {
+  position: absolute;
+  top: 34px;
+  right: 44px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.tokenbar .label {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  color: #3c5b58;
+  opacity: 0.9;
+  text-shadow: 0 1px 0 rgba(250, 246, 234, 0.45);
+}
+
+.dots {
+  display: flex;
+  gap: 13px;
+  padding-top: 2px;
+}
+
+.token {
+  width: 9px;
+  height: 9px;
+  border: 1px solid rgba(48, 76, 76, 0.66);
+  transform: rotate(45deg);
+  background: rgba(250, 246, 236, 0.55);
+  transition:
+    background 0.6s ease,
+    border-color 0.6s ease,
+    box-shadow 0.6s ease;
+}
+
+.token.on {
+  background: #ebc98e;
+  border-color: #d5ad6c;
+  box-shadow:
+    0 0 2px rgba(255, 246, 220, 0.9),
+    0 0 14px rgba(240, 205, 148, 0.8);
+}
+
+#hint {
+  position: absolute;
+  left: 50%;
+  bottom: 68px;
+  transform: translateX(-50%);
+  padding: 9px 22px;
+  white-space: nowrap;
+  font-size: 13.5px;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: #355257;
+  background: rgba(247, 242, 230, 0.66);
+  border: 1px solid rgba(70, 100, 95, 0.22);
+  border-radius: 2px;
+  box-shadow: 0 8px 22px rgba(52, 76, 72, 0.08);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+#hint.show {
+  opacity: 1;
+}
+
+.controls {
+  position: absolute;
+  left: 38px;
+  bottom: 26px;
+  padding: 8px 16px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #35534f;
+  background: rgba(247, 243, 232, 0.74);
+  border: 1px solid rgba(70, 100, 95, 0.18);
+  border-radius: 2px;
+  box-shadow: 0 6px 18px rgba(38, 58, 56, 0.1);
+  opacity: 1;
+  text-shadow: 0 1px 0 rgba(255, 252, 242, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+@media (max-width: 760px) {
+  .brand,
+  .controls {
+    display: none;
+  }
+  .tokenbar {
+    top: 22px;
+    right: 24px;
+  }
+  .titleInner {
+    padding: 0 26px;
+  }
+  .lead {
+    font-size: 14px;
+  }
+  #hint {
+    bottom: 42px;
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "wind-sleeping-court",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "skywalkerqqq",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.187.0",
+    "vite": "^8.3.8"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

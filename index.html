@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>风眠花庭 · 剪纸绘本小游戏</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="warmth"></div>
+
+    <div id="ui">
+      <div id="hud" class="hidden">
+        <div class="brand">风眠花庭<small>wind-sleeping court</small></div>
+        <div class="tokenbar" aria-label="信物">
+          <span class="label">信物</span>
+          <span class="dots">
+            <span class="token"></span>
+            <span class="token"></span>
+            <span class="token"></span>
+            <span class="token"></span>
+            <span class="token"></span>
+          </span>
+        </div>
+        <div id="hint"></div>
+        <div class="controls">A / D 行走　·　Shift 小跑　·　空格 跳跃　·　E 举灯　·　M 静音</div>
+      </div>
+
+      <section id="titleScreen" class="screen">
+        <div class="titleInner">
+          <p class="eyebrow">剪纸绘本 · 横版漫游</p>
+          <h1>风眠花庭</h1>
+          <p class="lead">
+            雾林深处的小径尽头，五枚信物散落在风里。<br />
+            提着灯走完这一程，让花庭重新醒来。
+          </p>
+          <button id="startBtn" type="button">开始漫步</button>
+          <p class="tinykeys">A D 行走　·　Shift 小跑　·　空格 跳跃　·　E 举灯</p>
+        </div>
+      </section>
+
+      <section id="ending" class="screen hidden">
+        <div class="titleInner">
+          <p class="eyebrow">五枚信物 · 灯火归庭</p>
+          <h1>花庭已醒</h1>
+          <p class="lead">
+            紫藤在风里轻轻晃，水池映着新亮的灯。<br />
+            谢谢你陪它走到这里。
+          </p>
+          <button id="replayBtn" type="button">再走一遍</button>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
